@@ -53,7 +53,7 @@ Sends the request for password recovery
 
 ### Password change  
 
-The reset password e-mail will include the link: to http://n-bici.com?reset_password_token=[TOKEN]. The form should be submitted following these parameters:   
+The reset password e-mail will include the link: to http://n-box.com.mx?reset_password_token=[TOKEN]. The form should be submitted following these parameters:   
 
 PUT /auth/password   
 Changes the password  
