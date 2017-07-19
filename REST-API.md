@@ -131,6 +131,19 @@ Gets the specified instructor with all the schedules for the week (current time 
 **Result data structure:**  
 - instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: [{id, datetime, room: {id, venue: {id, name, description}, description}, available_seats}]}]  
 
+
+##Schedule Types  
+
+###Get Schedule Types
+Get /schedule_types   
+Gets the tile types available   
+**Parameters:**
+- headers: {access-token, uid, client, expiry, token-type}  
+
+**Result data structure:**  
+- schedule_types: [{id (integer), description(string)}]  
+
+
 ##Schedules   
 
 ### Weekly Scope   
