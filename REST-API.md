@@ -136,7 +136,7 @@ Gets the specified instructor with all the schedules for the week (current time 
 
 ### Get Schedule Types
 Get /schedule_types   
-Gets the tile types available   
+Gets the schedule types available   
 **Parameters:**
 - headers: {access-token, uid, client, expiry, token-type}  
 
