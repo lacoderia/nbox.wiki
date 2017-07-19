@@ -1,5 +1,5 @@
-#General
-##Response  
+# General
+## Response  
 The response for all services follows the JSON API standard with the following structure:  
 - {"resource":{"attribute":"value"}} OR
 - {"resources":[{"attribute":"value"},{"attribute":"value"}]} OR
@@ -11,7 +11,7 @@ Examples:
 
 `{"errors":[{"id":"not_found","title":"Not found record not found"}]}`
 
-#Services  
+# Services  
 ## Authentication  
 ### Login  
 POST /users/sign_in  
@@ -67,7 +67,7 @@ Changes the password
 **Result data structure:**  
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
 
-###Register
+### Register
 POST /users/sign_up   
 Registers a new user  
 **Parameters:**
@@ -82,9 +82,9 @@ Registers a new user
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
-##Users
+## Users
 
-###Update
+### Update
 PUT /users/[user_id]   
 Edits user's attributes   
 **Parameters:**
@@ -97,7 +97,7 @@ Edits user's attributes
 **Result data structure:**  
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
 
-###Send coupon by email
+### Send coupon by email
 POST /users/[user_id]/send_coupon_by_email   
 Shares the user's coupon via email.   
 
@@ -108,7 +108,7 @@ Shares the user's coupon via email.
 **Result data structure:**  
 - coupon: {coupon, email}  
 
-##Packs
+## Packs
 GET /packs   
 Get all available packs. NOTE: attribute special_price can be null, meaning that pack doesn't have any discount.  
 
@@ -132,9 +132,9 @@ Gets the specified instructor with all the schedules for the week (current time 
 - instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: [{id, datetime, room: {id, venue: {id, name, description}, description}, available_seats}]}]  
 
 
-##Schedule Types  
+## Schedule Types  
 
-###Get Schedule Types
+### Get Schedule Types
 Get /schedule_types   
 Gets the tile types available   
 **Parameters:**
@@ -144,7 +144,7 @@ Gets the tile types available
 - schedule_types: [{id (integer), description(string)}]  
 
 
-##Schedules   
+## Schedules   
 
 ### Weekly Scope   
 GET /schedules/weekly_scope   
@@ -242,9 +242,9 @@ POST /purchases/charge
 **Result data structure:**  
 - purchase: {id, user_id, pack_id, uid (conekta internal id), object (conekta purchase summary), livemode (boolean), status, description, amount, currency, payment_method (conekta payment object), details (conekta purchase details)}   
 
-##Cards
+## Cards
 
-###Create 
+### Create 
 POST /cards/register_for_user   
 Creates a card for logged in user.   
 
@@ -256,7 +256,7 @@ Creates a card for logged in user.
 **Result data structure:**  
 - card: {user_id, uid, active, last4, exp_month, exp_year, name, phone, primary, brand (VISA, MC, AMERICAN_EXPRESS)}  
 
-###Delete 
+### Delete 
 POST /cards/delete_for_user   
 Deletes a card for logged in user. If the user has only one card, it can't be deleted. If the user deletes a primary card, the primary attribute gets assigned to the next registered card.  
 
@@ -268,7 +268,7 @@ Deletes a card for logged in user. If the user has only one card, it can't be de
 User's cards left. 
 - cards: [{user_id, uid, active, last4, exp_month, exp_year, name, phone, primary, brand (VISA, MC, AMERICAN_EXPRESS)}]  
 
-###Set primary 
+### Set primary 
 POST /cards/set_primary_for_user   
 Sets a new primary card.  
 
@@ -280,7 +280,7 @@ Sets a new primary card.
 The new primary card. 
 - card: {user_id, uid, active, last4, exp_month, exp_year, name, phone, primary, brand (VISA, MC, AMERICAN_EXPRESS)}  
 
-###Get primary 
+### Get primary 
 GET /cards/get_primary_for_user   
 Gets the logged in user's primary card.  
 
@@ -291,7 +291,7 @@ Gets the logged in user's primary card.
 The primary card. 
 - card: {user_id, uid, active, last4, exp_month, exp_year, name, phone, primary, brand (VISA, MC, AMERICAN_EXPRESS)}  
 
-###Get all cards 
+### Get all cards 
 GET /cards/get_all_for_user   
 Gets all the logged in user's cards.  
 
@@ -301,9 +301,9 @@ Gets all the logged in user's cards.
 **Result data structure:**   
 - cards: [{user_id, uid, active, last4, exp_month, exp_year, name, phone, primary, brand (VISA, MC, AMERICAN_EXPRESS)}]  
 
-##Discounts  
+## Discounts  
 
-###Validate with coupon
+### Validate with coupon
 POST /discounts/validate_with_coupon   
 Validates the coupon and returns the final price to be paid.  
 **Parameters:**
@@ -314,7 +314,7 @@ Validates the coupon and returns the final price to be paid.
 **Result data structure:**  
 - discount: {final_price (float), initial_price (float), coupon, discount (float)}   
 
-###Validate with credits
+### Validate with credits
 POST /discounts/validate_with_credits   
 Validates the credit and returns the final price to be paid.  
 **Parameters:**
