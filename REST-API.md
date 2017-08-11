@@ -158,7 +158,7 @@ GET /schedules/[:schedule_id]/bookings
 Get all booked seats for that specific schedule.   
 
 **Result data structure:**  
-- bookings: as a station array - [{number, position},{number, position}]   
+- bookings: as a station array - [{number, position, description},{number, position, description}]   
 
 ## Distributions   
 
@@ -169,7 +169,7 @@ GET /distributions/by_room_id
 - room_id = room id (integer)   
 
 **Result data structure:**  
-- distribution: {id, height, width, description, inactive_seats(as a number array), active_seats(as a station array - [{number, position},{number, position}]), total_seats}   
+- distribution: {id, height, width, description, inactive_seats(as a number array), active_seats(as a station array - [{number, position, description},{number, position, description}]), total_seats}   
 
 ## Appointments   
 
@@ -183,7 +183,7 @@ POST /appointments/book
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointment: {id, user_id, schedule {id, datetime, description, etc}, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position},{number, position}] )}   
+- appointment: {id, user_id, schedule {id, datetime, description, etc}, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}   
 
 ### Cancel    
 GET /appointments/[appointment_id]/cancel   
@@ -193,7 +193,7 @@ GET /appointments/[appointment_id]/cancel
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointment: {id, user_id, schedule {id, datetime, description, room_id, instructor{first_name, last_name, picture...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position},{number, position}] )}   
+- appointment: {id, user_id, schedule {id, datetime, description, room_id, instructor{first_name, last_name, picture...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}   
 
 ### Edit station number    
 POST /appointments/[appointment_id]/edit_station_number   
@@ -204,7 +204,7 @@ POST /appointments/[appointment_id]/edit_station_number
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointment: {id, user_id, schedule {id, datetime, description, room_id, instructor{first_name, last_name, picture...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position},{number, position}] )}   
+- appointment: {id, user_id, schedule {id, datetime, description, room_id, instructor{first_name, last_name, picture...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}   
 
 ### Weekly scope    
 
@@ -215,7 +215,7 @@ Gets all appointments (BOOKED and CANCELLED) for the week (current day + 7 days 
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointments: [{id, user_id, schedule: {id, datetime, room_id, description, instructor: {id, first_name, last_name...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position},{number, position}] )}]   
+- appointments: [{id, user_id, schedule: {id, datetime, room_id, description, instructor: {id, first_name, last_name...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}]   
 
 ### Historic    
 
@@ -226,7 +226,7 @@ Gets all appointments (CANCELLED and FINALIZED) that happened before the current
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointments: [{id, user_id, schedule: {id, datetime, description, room_id, instructor: {id, first_name, last_name...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position},{number, position}] )}]   
+- appointments: [{id, user_id, schedule: {id, datetime, description, room_id, instructor: {id, first_name, last_name...} }, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}]   
 
 ## Purchases   
 
