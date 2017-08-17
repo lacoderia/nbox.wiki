@@ -129,7 +129,9 @@ GET /instructors/[instructor_id]
 Gets the specified instructor with all the schedules for the week (current time + 7 days).   
 
 **Result data structure:**  
-- instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: [{id, datetime, room: {id, venue: {id, name, description}, description}, available_seats}]}]  
+
+
+- instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: [{id, datetime, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats}]}]  
 
 
 ## Schedule Types  
@@ -151,7 +153,7 @@ GET /schedules/weekly_scope
 Get all schedules for the week (current day + 8 days in advance).   
 
 **Result data structure:**  
-- schedules: [{id, datetime, description, room: {id, venue: {id, name, description}, description}, available_seats, instructor: {id, first_name, last_name, email, picture, picture_2, active} }]   
+- schedules: [{id, datetime, description, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats, instructor: {id, first_name, last_name, email, picture, picture_2, active} }]   
 
 ### Bookings by ID
 GET /schedules/[:schedule_id]/bookings   
@@ -183,7 +185,7 @@ POST /appointments/book
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- appointment: {id, user_id, schedule {id, datetime, description, etc}, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}   
+- appointment: {id, user_id, schedule: {id, datetime, description, schedule_type, etc}, station_number, status, start, anomaly, booked_seats(as a station array - [{number, position, description},{number, position, description}] )}   
 
 ### Cancel    
 GET /appointments/[appointment_id]/cancel   
