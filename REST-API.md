@@ -171,7 +171,7 @@ GET /distributions/by_room_id
 - room_id = room id (integer)   
 
 **Result data structure:**  
-- distribution: {id, height, width, description, inactive_seats(as a number array), active_seats(as a station array - [{number, position, description},{number, position, description}]), total_seats}   
+- distribution: {id, height, width, description, inactive_seats(as a number array), active_seats(as a station array - [{number, position, description},{number, position, description}]), total_seats, painted_seat_positions(string with a number of positions array)}   
 
 ## Appointments   
 
