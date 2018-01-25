@@ -131,7 +131,7 @@ Gets the specified instructor with all the schedules for the week (current time 
 **Result data structure:**  
 
 
-- instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: {schedules: [{id, datetime, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats}], start_day(datetime)} }]  
+- instructors: [{id, first_name, last_name, email, picture, picture_2, quote, bio, active, weekly_schedules: {schedules: [{id, datetime, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats, alternate_instructor: {id, first_name, last_name} }], start_day(datetime)} }]  
 
 
 ## Schedule Types  
@@ -153,7 +153,7 @@ GET /schedules/weekly_scope
 Get all schedules for the week (current day + 8 days in advance).   
 
 **Result data structure:**  
-- {schedules: [{id, datetime, description, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats, instructor: {id, first_name, last_name, email, picture, picture_2, active} }], start_day(datetime)}   
+- {schedules: [{id, datetime, description, room: {id, venue: {id, name, description}, schedule_type: {id, description}, description}, available_seats, instructor: {id, first_name, last_name}, free, opening, alternate_instructor: {id, first_name, last_name} }], start_day(datetime)}   
 
 ### Bookings by ID
 GET /schedules/[:schedule_id]/bookings   
