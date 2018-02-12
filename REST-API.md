@@ -338,3 +338,20 @@ Does the initial login for migrating accounts.
 **Result data structure:**  
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
 
+###Synchronize Accounts
+POST /users/synchronize_accounts   
+Sets the new user and new password into both systems.   
+**Parameters:**  
+- email = the email that will be the new username  
+- password = the new password associated to the account  
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
+
+### Migrate Accounts
+POST /users/migrate_accounts   
+Migrates the N-box credits into N-bici, and marks the user with the 'linked' attribute as true .     
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}  
+
