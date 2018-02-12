@@ -328,7 +328,7 @@ Validates the credit and returns the final price to be paid.
 
 ## N-bici integration  
 
-###Remote Authentication   
+### Remote Authentication   
 POST /users/remote_authenticate   
 Does the initial login for migrating accounts.   
 **Parameters:**  
@@ -338,7 +338,7 @@ Does the initial login for migrating accounts.
 **Result data structure:**  
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
 
-###Synchronize Accounts
+### Synchronize Accounts   
 POST /users/synchronize_accounts   
 Sets the new user and new password into both systems.   
 **Parameters:**  
@@ -348,7 +348,7 @@ Sets the new user and new password into both systems.
 **Result data structure:**  
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
 
-### Migrate Accounts
+### Migrate Accounts   
 POST /users/migrate_accounts   
 Migrates the N-box credits into N-bici, and marks the user with the 'linked' attribute as true .     
 
