@@ -22,7 +22,7 @@ Logins a user
     - password (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active}   
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, linked}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ### Logout  
@@ -37,7 +37,7 @@ Obtains the logged user's session, if there's any
 - headers: {access-token, uid, client, expiry, token-type}   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}  
 
 ### Password recovery  
 POST /users/password   
@@ -48,7 +48,7 @@ Sends the request for password recovery
     - email (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}  
 - token
 
 ### Password change  
@@ -65,7 +65,7 @@ Changes the password
     - password_confirmation (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}  
 
 ### Register
 POST /users/sign_up   
@@ -79,7 +79,7 @@ Registers a new user
     - password_confirmation (required, string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}   
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ## Users
@@ -95,7 +95,7 @@ Edits user's attributes
     - password_confirmation (required, string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}  
 
 ### Send coupon by email
 POST /users/[user_id]/send_coupon_by_email   
@@ -325,3 +325,16 @@ Validates the credit and returns the final price to be paid.
 
 **Result data structure:**  
 - discount: {final_price (float), initial_price (float), final_credits (float), initial_credits (float)}   
+
+## N-bici integration  
+
+###Remote Authentication   
+POST /users/remote_authenticate   
+Does the initial login for migrating accounts.   
+**Parameters:**  
+- email = the email for logging into N-bici  
+- password = the password associated to the account  
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits, linked}   
+
